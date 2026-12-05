@@ -1,0 +1,67 @@
+============================================================
+           AI USAGE DECLARATION
+============================================================
+
+Name:Mahim Muntasir
+Student ID:22299351
+Assignment:Final Project
+Date:12/05/2026
+
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[ ✅] ChatGPT
+[ ] GitHub Copilot
+[ ] Google Gemini
+[✅ ] Claude
+[ ] Cursor
+[ ] Other: ________________
+
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[ ✅] Learning/understanding concepts
+[✅ ] Debugging my code
+[ ] Generating code snippets
+[ ] Writing text content
+[ ✅] Design/styling ideas
+[ ] Image generation
+[ ] Other: ________________
+
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+Briefly describe what you used AI for and how:
+I have used ChatGPT,Claude to get an overall idea. Learned some in depth things about kotlin, took help when i got stuck, asked for explanations when I did not understand a concept, an error, or an instruction.
+
+
+
+
+
+
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+List specific files/sections where AI helped significantly:
+
+File: _________________ Section: _________________
+File: _________________ Section: _________________
+File: _________________ Section: _________________
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate
+- I understand all code in my submission
+- I can explain and modify my work if asked
+- I take full responsibility for my submission
+
+Signature: Mahim 
+Date: 12/05/2026
+
+============================================================
+Save as: docs/AI_Declaration.txt
+============================================================
