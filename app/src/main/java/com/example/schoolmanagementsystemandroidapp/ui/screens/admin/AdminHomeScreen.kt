@@ -23,6 +23,7 @@ fun AdminHomeScreen(
     onNavigateToRegister: () -> Unit,
     onNavigateToEnrollment: () -> Unit,
     onNavigateToDirectory: () -> Unit,
+    onNavigateToTeacherDirectory: () -> Unit = onNavigateToDirectory,
     onNavigateToCirculars: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -69,6 +70,7 @@ fun AdminHomeScreen(
                     title = "Teachers",
                     value = if (state.stats.totalTeachers > 0) "${state.stats.totalTeachers}" else "68",
                     icon = Icons.Default.Person,
+                    onClick = onNavigateToTeacherDirectory,
                     modifier = Modifier.weight(1f)
                 )
             }

@@ -170,7 +170,7 @@ CREATE TABLE PASSWORD_RESETS (
 
 -- Settings
 INSERT INTO SETTINGS (key, value) VALUES
-('school_name', 'Greenwood High School'),
+('school_name', 'BRAC Rural High School'),
 ('school_phone', '+1-800-555-0199');
 
 -- Academic Year (Current: 2025-2026)

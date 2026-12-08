@@ -99,7 +99,7 @@ fun ProfileScreen(
                     Divider()
                     Text("Email / ID: ${email.ifBlank { "N/A" }}", style = MaterialTheme.typography.bodyLarge)
                     Text("Role: ${role.toDisplayName()}", style = MaterialTheme.typography.bodyLarge)
-                    Text("School: Greenwood High School", style = MaterialTheme.typography.bodyLarge)
+                    Text("School: ${com.example.schoolmanagementsystemandroidapp.data.local.MockDataProvider.settings.schoolName}", style = MaterialTheme.typography.bodyLarge)
                 }
             }
 

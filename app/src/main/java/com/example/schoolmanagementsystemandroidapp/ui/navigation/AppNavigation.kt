@@ -79,6 +79,7 @@ fun AppNavigation(
 
     var currentRole by remember { mutableStateOf(tokenManager.getRole()) }
     var selectedDirectoryStudent by remember { mutableStateOf<Student?>(null) }
+    var adminDirectoryInitialTab by remember { mutableStateOf(0) }
 
     // Check if token exists on open
     val startDestination = remember {
@@ -135,6 +136,9 @@ fun AppNavigation(
                             label = { Text(screen.title) },
                             selected = currentRoute == screen.route,
                             onClick = {
+                                if (screen == Screen.AdminAcademics) {
+                                    adminDirectoryInitialTab = 0
+                                }
                                 navController.navigate(screen.route) {
                                     popUpTo(navController.graph.findStartDestination().id) {
                                         saveState = true
@@ -189,18 +193,27 @@ fun AppNavigation(
                     viewModel = adminViewModel,
                     onNavigateToRegister = { navController.navigate(Screen.AdminRegister.route) },
                     onNavigateToEnrollment = { navController.navigate(Screen.AdminEnrollment.route) },
-                    onNavigateToDirectory = { navController.navigate(Screen.AdminDirectory.route) },
+                    onNavigateToDirectory = {
+                        adminDirectoryInitialTab = 0
+                        navController.navigate(Screen.AdminDirectory.route)
+                    },
+                    onNavigateToTeacherDirectory = {
+                        adminDirectoryInitialTab = 1
+                        navController.navigate(Screen.AdminDirectory.route)
+                    },
                     onNavigateToCirculars = { navController.navigate(Screen.Circulars.route) }
                 )
             }
 
             composable(Screen.AdminAcademics.route) {
-                AdminHomeScreen(
+                AdminDirectoryScreen(
                     viewModel = adminViewModel,
-                    onNavigateToRegister = { navController.navigate(Screen.AdminRegister.route) },
-                    onNavigateToEnrollment = { navController.navigate(Screen.AdminEnrollment.route) },
-                    onNavigateToDirectory = { navController.navigate(Screen.AdminDirectory.route) },
-                    onNavigateToCirculars = { navController.navigate(Screen.Circulars.route) }
+                    initialTab = adminDirectoryInitialTab,
+                    onStudentClick = { student ->
+                        selectedDirectoryStudent = student
+                        navController.navigate(Screen.StudentDetail.route)
+                    },
+                    onBack = { navController.popBackStack() }
                 )
             }
 
@@ -237,6 +250,7 @@ fun AppNavigation(
             composable(Screen.AdminDirectory.route) {
                 AdminDirectoryScreen(
                     viewModel = adminViewModel,
+                    initialTab = adminDirectoryInitialTab,
                     onStudentClick = { student ->
                         selectedDirectoryStudent = student
                         navController.navigate(Screen.StudentDetail.route)

@@ -66,7 +66,7 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Greenwood High School",
+                text = com.example.schoolmanagementsystemandroidapp.data.local.MockDataProvider.settings.schoolName,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground

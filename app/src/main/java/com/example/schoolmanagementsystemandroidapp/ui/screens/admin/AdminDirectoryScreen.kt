@@ -2,7 +2,6 @@ package com.example.schoolmanagementsystemandroidapp.ui.screens.admin
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -18,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.schoolmanagementsystemandroidapp.data.model.Student
+import com.example.schoolmanagementsystemandroidapp.data.model.Teacher
 import com.example.schoolmanagementsystemandroidapp.ui.components.EmptyView
 import com.example.schoolmanagementsystemandroidapp.ui.components.StandardTopBar
 
@@ -27,18 +27,23 @@ fun AdminDirectoryScreen(
     viewModel: AdminViewModel,
     onStudentClick: (Student) -> Unit,
     onBack: () -> Unit,
+    initialTab: Int = 0,
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsState()
+    var selectedTab by remember { mutableStateOf(initialTab) } // 0: Students, 1: Teachers
+    var teacherSearchQuery by remember { mutableStateOf("") }
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.loadDirectory()
+        viewModel.loadReferenceData()
     }
 
     Scaffold(
         topBar = {
             StandardTopBar(
-                title = "Student Directory",
+                title = if (selectedTab == 0) "Student Directory" else "Teacher Directory",
                 onBack = onBack
             )
         }
@@ -47,30 +52,89 @@ fun AdminDirectoryScreen(
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Search Bar
-            OutlinedTextField(
-                value = state.searchQuery,
-                onValueChange = { viewModel.searchStudents(it) },
-                placeholder = { Text("Search by student name or admission no...") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
-            )
+            TabRow(selectedTabIndex = selectedTab) {
+                Tab(
+                    selected = selectedTab == 0,
+                    onClick = { selectedTab = 0 },
+                    text = { Text("Students (${state.directoryStudents.size})") }
+                )
+                Tab(
+                    selected = selectedTab == 1,
+                    onClick = { selectedTab = 1 },
+                    text = { Text("Teachers (${state.teachers.size})") }
+                )
+            }
 
-            // Directory List
-            if (state.directoryStudents.isEmpty()) {
-                EmptyView("No matching students found.")
-            } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    items(state.directoryStudents) { student ->
-                        StudentDirectoryCard(student = student, onClick = { onStudentClick(student) })
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                if (selectedTab == 0) {
+                    // Search Bar for Students
+                    OutlinedTextField(
+                        value = state.searchQuery,
+                        onValueChange = { viewModel.searchStudents(it) },
+                        placeholder = { Text("Search student name or admission no...") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp)
+                    )
+
+                    // Directory List
+                    if (state.directoryStudents.isEmpty()) {
+                        EmptyView("No matching students found.")
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(state.directoryStudents) { student ->
+                                StudentDirectoryCard(student = student, onClick = { onStudentClick(student) })
+                            }
+                        }
+                    }
+                } else {
+                    // Search Bar for Teachers
+                    OutlinedTextField(
+                        value = teacherSearchQuery,
+                        onValueChange = { teacherSearchQuery = it },
+                        placeholder = { Text("Search teacher by name or email...") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp)
+                    )
+
+                    val filteredTeachers = if (teacherSearchQuery.isBlank()) {
+                        state.teachers
+                    } else {
+                        val q = teacherSearchQuery.trim().lowercase()
+                        state.teachers.filter {
+                            it.name.lowercase().contains(q) || it.email.lowercase().contains(q)
+                        }
+                    }
+
+                    if (filteredTeachers.isEmpty()) {
+                        EmptyView("No matching teachers found.")
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(filteredTeachers) { teacher ->
+                                TeacherDirectoryCard(
+                                    teacher = teacher,
+                                    onCallClick = {
+                                        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${teacher.phone}"))
+                                        context.startActivity(intent)
+                                    }
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -127,6 +191,63 @@ fun StudentDirectoryCard(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
+            }
+        }
+    }
+}
+
+@Composable
+fun TeacherDirectoryCard(
+    teacher: Teacher,
+    onCallClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = teacher.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = teacher.email,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = teacher.phone,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = if (teacher.assignedSectionName != null) "Class Teacher: ${teacher.assignedSectionName}" else "Faculty",
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+            }
+
+            IconButton(onClick = onCallClick) {
+                Icon(Icons.Default.Call, contentDescription = "Call Teacher", tint = MaterialTheme.colorScheme.primary)
             }
         }
     }
