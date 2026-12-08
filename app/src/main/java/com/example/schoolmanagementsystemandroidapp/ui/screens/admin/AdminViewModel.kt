@@ -216,6 +216,16 @@ class AdminViewModel(
         )
     }
 
+    fun toggleRegParentStudentSelection(studentId: Int) {
+        val current = _uiState.value.regParentStudentIds.toMutableList()
+        if (current.contains(studentId)) {
+            current.remove(studentId)
+        } else {
+            current.add(studentId)
+        }
+        _uiState.value = _uiState.value.copy(regParentStudentIds = current)
+    }
+
     fun registerParent() {
         val s = _uiState.value
         viewModelScope.launch {
