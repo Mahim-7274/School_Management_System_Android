@@ -20,7 +20,6 @@ fun TeacherHomeScreen(
     viewModel: TeacherViewModel,
     onNavigateToAttendance: () -> Unit,
     onNavigateToEDiary: () -> Unit,
-    onNavigateToMarks: () -> Unit,
     onNavigateToReportCard: () -> Unit,
     onNavigateToCirculars: () -> Unit,
     modifier: Modifier = Modifier
@@ -53,7 +52,7 @@ fun TeacherHomeScreen(
         ) {
             Spacer(modifier = Modifier.height(4.dp))
 
-            // Today's classes Card (Matching Wireframe 3)
+            // Today's classes Card
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
@@ -83,7 +82,7 @@ fun TeacherHomeScreen(
                 }
             }
 
-            // 4 Grid Action Cards (Attendance, E-diary, Marks, Report card)
+            // Grid Action Cards (Attendance, E-diary, Unified Report Card)
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -108,16 +107,10 @@ fun TeacherHomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     ActionGridCard(
-                        title = "Marks",
-                        icon = Icons.Default.FormatListNumbered,
-                        onClick = onNavigateToMarks,
-                        modifier = Modifier.weight(1f)
-                    )
-                    ActionGridCard(
-                        title = "Report card",
+                        title = "Report Card & Marks",
                         icon = Icons.Default.Grade,
                         onClick = onNavigateToReportCard,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             }

@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.schoolmanagementsystemandroidapp.data.model.ReportCard
 import com.example.schoolmanagementsystemandroidapp.ui.components.StandardTopBar
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -36,7 +37,7 @@ fun TeacherMarksScreen(
     Scaffold(
         topBar = {
             StandardTopBar(
-                title = "Marks & Records",
+                title = "Marks & Grades Entry",
                 onBack = onBack
             )
         }
@@ -196,7 +197,7 @@ fun TeacherReportCardScreen(
     Scaffold(
         topBar = {
             StandardTopBar(
-                title = "Student Report Cards",
+                title = "Student Report Cards & Marks",
                 onBack = onBack
             )
         }
@@ -208,7 +209,7 @@ fun TeacherReportCardScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text("Select Student for Preview", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Select Student to View Results", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
 
             // Select Student row/chips
             Row(
@@ -244,7 +245,7 @@ fun ReportCardView(reportCard: ReportCard, modifier: Modifier = Modifier) {
     ) {
         Column(
             modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -253,7 +254,7 @@ fun ReportCardView(reportCard: ReportCard, modifier: Modifier = Modifier) {
             ) {
                 Column {
                     Text(reportCard.studentName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text("Section: ${reportCard.sectionName} • Roll: ${reportCard.rollNo}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Class ${reportCard.sectionName} • Roll No: ${reportCard.rollNo}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Surface(
                     shape = RoundedCornerShape(12.dp),
@@ -261,7 +262,7 @@ fun ReportCardView(reportCard: ReportCard, modifier: Modifier = Modifier) {
                 ) {
                     Text(
                         text = "Grade: ${reportCard.grade}",
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -269,37 +270,71 @@ fun ReportCardView(reportCard: ReportCard, modifier: Modifier = Modifier) {
                 }
             }
 
-            Divider()
+            HorizontalDivider()
 
-            Text(reportCard.examName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text("Exam: ${reportCard.examName}", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
 
-            // Subject marks list
+            Text("Individual Subject Markings:", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge)
+
+            // Individual Subject Marks List
             reportCard.marks.forEach { mark ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(mark.subjectName, style = MaterialTheme.typography.bodyLarge)
-                    Text("${mark.score.toInt()} / 100", fontWeight = FontWeight.Bold)
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(mark.subjectName, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                        Text("${mark.score.toInt()} / 100", fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(modifier = Modifier.height(4.dp))
+                    LinearProgressIndicator(
+                        progress = { (mark.score / 100f).coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth().height(6.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                    )
                 }
             }
 
-            Divider()
+            HorizontalDivider()
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+            // Overall Result Summary
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Total Score:", fontWeight = FontWeight.Bold)
-                Text("${reportCard.totalScore.toInt()} / ${reportCard.maxScore.toInt()}", fontWeight = FontWeight.Bold)
-            }
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("Overall Result Summary", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text("Overall Percentage:", fontWeight = FontWeight.Bold)
-                Text("${String.format("%.1f", reportCard.percentage)}%", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Total Score:", fontWeight = FontWeight.Medium)
+                        Text("${reportCard.totalScore.toInt()} / ${reportCard.maxScore.toInt()}", fontWeight = FontWeight.Bold)
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Overall Percentage:", fontWeight = FontWeight.Medium)
+                        Text("${String.format(Locale.getDefault(), "%.1f", reportCard.percentage)}%", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Final Grade:", fontWeight = FontWeight.Medium)
+                        Text(reportCard.grade, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
             }
         }
     }

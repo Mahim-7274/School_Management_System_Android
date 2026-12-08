@@ -10,8 +10,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.schoolmanagementsystemandroidapp.data.model.AttendanceStatus
 import com.example.schoolmanagementsystemandroidapp.ui.components.ActionGridCard
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -20,7 +22,6 @@ fun ParentHomeScreen(
     viewModel: ParentStudentViewModel,
     onNavigateToAttendance: () -> Unit,
     onNavigateToEDiary: () -> Unit,
-    onNavigateToMarks: () -> Unit,
     onNavigateToReportCard: () -> Unit,
     onNavigateToCirculars: () -> Unit,
     modifier: Modifier = Modifier
@@ -56,7 +57,7 @@ fun ParentHomeScreen(
         ) {
             Spacer(modifier = Modifier.height(2.dp))
 
-            // Child Selector Dropdown Chip (Matching Wireframe 4)
+            // Child Selector Dropdown Chip
             if (activeChild != null) {
                 Box(modifier = Modifier.fillMaxWidth()) {
                     OutlinedButton(
@@ -96,9 +97,57 @@ fun ParentHomeScreen(
                         }
                     }
                 }
+
+                // Today's Attendance Status Card for Active Child (Marked by Class Teacher)
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                text = "Today's Attendance (Class Teacher)",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = activeChild.name,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+
+                        val (statusText, statusBgColor, statusTextColor) = when (state.todayAttendanceStatus) {
+                            AttendanceStatus.PRESENT -> Triple("PRESENT TODAY", Color(0xFF4CAF50), Color.White)
+                            AttendanceStatus.ABSENT -> Triple("ABSENT TODAY", Color(0xFFE53935), Color.White)
+                            AttendanceStatus.LATE -> Triple("LATE TODAY", Color(0xFFFF9800), Color.White)
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = statusBgColor
+                        ) {
+                            Text(
+                                text = statusText,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = statusTextColor
+                            )
+                        }
+                    }
+                }
             }
 
-            // 4 Grid Action Cards (Attendance, E-diary, Marks, Report card, Circulars)
+            // Grid Action Cards (Attendance, E-diary, Unified Report Card, Circulars)
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -123,29 +172,17 @@ fun ParentHomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     ActionGridCard(
-                        title = "Marks",
-                        icon = Icons.Default.FormatListNumbered,
-                        onClick = onNavigateToMarks,
-                        modifier = Modifier.weight(1f)
-                    )
-                    ActionGridCard(
-                        title = "Report card",
+                        title = "Report Card & Marks",
                         icon = Icons.Default.Grade,
                         onClick = onNavigateToReportCard,
                         modifier = Modifier.weight(1f)
                     )
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
                     ActionGridCard(
                         title = "Circulars & Alerts",
                         icon = Icons.Default.Campaign,
                         onClick = onNavigateToCirculars,
                         badgeCount = state.unreadCount,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }

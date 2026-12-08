@@ -24,6 +24,7 @@ data class ParentStudentUiState(
     val successMessage: String? = null,
 
     // Data for Active Child / Student
+    val todayAttendanceStatus: AttendanceStatus = AttendanceStatus.PRESENT,
     val attendancePercentage: Float = 94.0f,
     val attendanceRecords: List<AttendanceRecord> = emptyList(),
     val diaryEntries: List<DiaryEntry> = emptyList(),
@@ -104,6 +105,7 @@ class ParentStudentViewModel(
             // Attendance
             val attRes = teacherRepo.getAttendanceForSection(sectionId, "2025-11-04")
             val attList = if (attRes is Result.Success) attRes.data.filter { it.studentId == student.id } else emptyList()
+            val todayStatus = attList.firstOrNull()?.status ?: AttendanceStatus.PRESENT
 
             // Report Card
             val rcRes = teacherRepo.getReportCardForStudent(student.id, examId)
@@ -121,6 +123,7 @@ class ParentStudentViewModel(
                 isLoading = false,
                 diaryEntries = diaryList,
                 attendanceRecords = attList,
+                todayAttendanceStatus = todayStatus,
                 attendancePercentage = student.attendancePercentage,
                 reportCard = reportCard,
                 schoolPhone = schoolPh,

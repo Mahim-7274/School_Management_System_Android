@@ -266,7 +266,6 @@ fun AppNavigation(
                     viewModel = teacherViewModel,
                     onNavigateToAttendance = { navController.navigate(Screen.TeacherAttendance.route) },
                     onNavigateToEDiary = { navController.navigate(Screen.TeacherEDiary.route) },
-                    onNavigateToMarks = { navController.navigate(Screen.TeacherMarks.route) },
                     onNavigateToReportCard = { navController.navigate(Screen.TeacherReportCard.route) },
                     onNavigateToCirculars = { navController.navigate(Screen.Circulars.route) }
                 )
@@ -277,7 +276,6 @@ fun AppNavigation(
                     viewModel = teacherViewModel,
                     onNavigateToAttendance = { navController.navigate(Screen.TeacherAttendance.route) },
                     onNavigateToEDiary = { navController.navigate(Screen.TeacherEDiary.route) },
-                    onNavigateToMarks = { navController.navigate(Screen.TeacherMarks.route) },
                     onNavigateToReportCard = { navController.navigate(Screen.TeacherReportCard.route) },
                     onNavigateToCirculars = { navController.navigate(Screen.Circulars.route) }
                 )
@@ -317,7 +315,6 @@ fun AppNavigation(
                     viewModel = parentStudentViewModel,
                     onNavigateToAttendance = { navController.navigate(Screen.TeacherAttendance.route) },
                     onNavigateToEDiary = { navController.navigate(Screen.TeacherEDiary.route) },
-                    onNavigateToMarks = { navController.navigate(Screen.TeacherMarks.route) },
                     onNavigateToReportCard = { navController.navigate(Screen.TeacherReportCard.route) },
                     onNavigateToCirculars = { navController.navigate(Screen.Circulars.route) }
                 )
