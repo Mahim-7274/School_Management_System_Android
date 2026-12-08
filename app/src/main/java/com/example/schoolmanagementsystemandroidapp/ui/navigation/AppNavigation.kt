@@ -50,6 +50,7 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector?
     // Parent Routes
     object ParentHome : Screen("parent_home", "Home", Icons.Default.Home)
     object ParentCall : Screen("parent_call", "Call", Icons.Default.Call)
+    object ParentAttendance : Screen("parent_attendance", "Child Attendance")
 
     // Common Routes
     object Profile : Screen("profile", "Profile", Icons.Default.Person)
@@ -313,10 +314,17 @@ fun AppNavigation(
             composable(Screen.ParentHome.route) {
                 ParentHomeScreen(
                     viewModel = parentStudentViewModel,
-                    onNavigateToAttendance = { navController.navigate(Screen.TeacherAttendance.route) },
+                    onNavigateToAttendance = { navController.navigate(Screen.ParentAttendance.route) },
                     onNavigateToEDiary = { navController.navigate(Screen.TeacherEDiary.route) },
                     onNavigateToReportCard = { navController.navigate(Screen.TeacherReportCard.route) },
                     onNavigateToCirculars = { navController.navigate(Screen.Circulars.route) }
+                )
+            }
+
+            composable(Screen.ParentAttendance.route) {
+                com.example.schoolmanagementsystemandroidapp.ui.screens.parent.ParentAttendanceScreen(
+                    viewModel = parentStudentViewModel,
+                    onBack = { navController.popBackStack() }
                 )
             }
 
