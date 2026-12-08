@@ -52,43 +52,28 @@ fun RoleSelector(
     onRoleSelected: (Role) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val roles = Role.values()
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            RoleButton(
-                role = Role.ADMIN,
-                isSelected = selectedRole == Role.ADMIN,
-                onClick = { onRoleSelected(Role.ADMIN) },
-                modifier = Modifier.weight(1f)
-            )
-            RoleButton(
-                role = Role.TEACHER,
-                isSelected = selectedRole == Role.TEACHER,
-                onClick = { onRoleSelected(Role.TEACHER) },
-                modifier = Modifier.weight(1f)
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            RoleButton(
-                role = Role.PARENT,
-                isSelected = selectedRole == Role.PARENT,
-                onClick = { onRoleSelected(Role.PARENT) },
-                modifier = Modifier.weight(1f)
-            )
-            RoleButton(
-                role = Role.STUDENT,
-                isSelected = selectedRole == Role.STUDENT,
-                onClick = { onRoleSelected(Role.STUDENT) },
-                modifier = Modifier.weight(1f)
-            )
-        }
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        RoleButton(
+            role = Role.ADMIN,
+            isSelected = selectedRole == Role.ADMIN,
+            onClick = { onRoleSelected(Role.ADMIN) },
+            modifier = Modifier.weight(1f)
+        )
+        RoleButton(
+            role = Role.TEACHER,
+            isSelected = selectedRole == Role.TEACHER,
+            onClick = { onRoleSelected(Role.TEACHER) },
+            modifier = Modifier.weight(1f)
+        )
+        RoleButton(
+            role = Role.PARENT,
+            isSelected = selectedRole == Role.PARENT,
+            onClick = { onRoleSelected(Role.PARENT) },
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 

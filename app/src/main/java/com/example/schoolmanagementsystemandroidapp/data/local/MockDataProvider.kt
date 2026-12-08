@@ -4,7 +4,7 @@ import com.example.schoolmanagementsystemandroidapp.data.model.*
 
 object MockDataProvider {
     val settings = SchoolSettings(
-        schoolName = "Greenwood High School",
+        schoolName = "Bracu Rural High School",
         schoolPhone = "+1-800-555-0199"
     )
 
@@ -214,9 +214,6 @@ object MockDataProvider {
         MockAccount(1, "admin@school.com", "admin123", Role.ADMIN, 1, "System Admin"),
         MockAccount(2, "sarah.johnson@school.com", "teacher123", Role.TEACHER, 1, "Sarah Johnson", phone = "+1-555-0101", sectionId = 1, sectionName = "5-A"),
         MockAccount(3, "robert.smith@school.com", "teacher123", Role.TEACHER, 2, "Robert Smith", phone = "+1-555-0102", sectionId = 2, sectionName = "5-B"),
-        MockAccount(4, "parent.sharma@example.com", "parent123", Role.PARENT, 1, "Rajesh Sharma", phone = "+1-555-0144"),
-        MockAccount(5, "aisha.sharma@school.com", "student123", Role.STUDENT, 1, "Aisha Sharma", admissionNo = "ADM2025001", sectionId = 2, sectionName = "5-B", rollNo = 101),
-        MockAccount(6, "rahul.verma@school.com", "student123", Role.STUDENT, 2, "Rahul Verma", admissionNo = "ADM2025002", sectionId = 2, sectionName = "5-B", rollNo = 102),
-        MockAccount(7, "priya.patel@school.com", "student123", Role.STUDENT, 3, "Priya Patel", admissionNo = "ADM2025003", sectionId = 1, sectionName = "5-A", rollNo = 201)
+        MockAccount(4, "parent.sharma@example.com", "parent123", Role.PARENT, 1, "Rajesh Sharma", phone = "+1-555-0144")
     )
 }

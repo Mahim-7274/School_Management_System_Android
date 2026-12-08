@@ -140,7 +140,6 @@ class AcademicsRepository {
 
         val newUserId = (MockDataProvider.accounts.maxOfOrNull { it.userId } ?: 0) + 1
         val newStudentId = (MockDataProvider.students.maxOfOrNull { it.id } ?: 0) + 1
-        val generatedEmail = "student.$newStudentId@school.com"
 
         val student = Student(
             id = newStudentId,
@@ -156,17 +155,6 @@ class AcademicsRepository {
         )
 
         MockDataProvider.students.add(student)
-        MockDataProvider.accounts.add(
-            MockDataProvider.MockAccount(
-                userId = newUserId,
-                email = generatedEmail,
-                passwordHash = "student123",
-                role = Role.STUDENT,
-                profileId = newStudentId,
-                name = name,
-                admissionNo = admissionNo
-            )
-        )
 
         Result.Success(student)
     }

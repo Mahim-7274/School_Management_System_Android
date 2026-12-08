@@ -8,7 +8,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -16,7 +15,6 @@ import androidx.navigation.compose.rememberNavController
 import com.example.schoolmanagementsystemandroidapp.data.local.TokenManager
 import com.example.schoolmanagementsystemandroidapp.data.model.Role
 import com.example.schoolmanagementsystemandroidapp.data.model.Student
-import com.example.schoolmanagementsystemandroidapp.data.repository.AuthRepository
 import com.example.schoolmanagementsystemandroidapp.ui.screens.admin.*
 import com.example.schoolmanagementsystemandroidapp.ui.screens.auth.AuthViewModel
 import com.example.schoolmanagementsystemandroidapp.ui.screens.auth.ForgotPasswordScreen
@@ -27,7 +25,6 @@ import com.example.schoolmanagementsystemandroidapp.ui.screens.common.ProfileScr
 import com.example.schoolmanagementsystemandroidapp.ui.screens.parent.ParentCallScreen
 import com.example.schoolmanagementsystemandroidapp.ui.screens.parent.ParentHomeScreen
 import com.example.schoolmanagementsystemandroidapp.ui.screens.parent.ParentStudentViewModel
-import com.example.schoolmanagementsystemandroidapp.ui.screens.student.StudentHomeScreen
 import com.example.schoolmanagementsystemandroidapp.ui.screens.teacher.*
 
 sealed class Screen(val route: String, val title: String, val icon: ImageVector? = null) {
@@ -53,9 +50,6 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector?
     // Parent Routes
     object ParentHome : Screen("parent_home", "Home", Icons.Default.Home)
     object ParentCall : Screen("parent_call", "Call", Icons.Default.Call)
-
-    // Student Routes
-    object StudentHome : Screen("student_home", "Home", Icons.Default.Home)
 
     // Common Routes
     object Profile : Screen("profile", "Profile", Icons.Default.Person)
@@ -89,7 +83,6 @@ fun AppNavigation(
                 Role.ADMIN -> Screen.AdminHome.route
                 Role.TEACHER -> Screen.TeacherHome.route
                 Role.PARENT -> Screen.ParentHome.route
-                Role.STUDENT -> Screen.StudentHome.route
             }
         } else {
             Screen.Login.route
@@ -119,7 +112,6 @@ fun AppNavigation(
             Role.ADMIN -> listOf(Screen.AdminHome, Screen.AdminAcademics, Screen.AdminMore)
             Role.TEACHER -> listOf(Screen.TeacherHome, Screen.TeacherClasses, Screen.Profile)
             Role.PARENT -> listOf(Screen.ParentHome, Screen.ParentCall, Screen.Profile)
-            Role.STUDENT -> listOf(Screen.StudentHome, Screen.Profile)
             null -> emptyList()
         }
     }
@@ -168,7 +160,6 @@ fun AppNavigation(
                             Role.ADMIN -> Screen.AdminHome.route
                             Role.TEACHER -> Screen.TeacherHome.route
                             Role.PARENT -> Screen.ParentHome.route
-                            Role.STUDENT -> Screen.StudentHome.route
                         }
                         navController.navigate(targetRoute) {
                             popUpTo(Screen.Login.route) { inclusive = true }
@@ -335,15 +326,6 @@ fun AppNavigation(
             composable(Screen.ParentCall.route) {
                 ParentCallScreen(
                     viewModel = parentStudentViewModel
-                )
-            }
-
-            // Student Screens
-            composable(Screen.StudentHome.route) {
-                StudentHomeScreen(
-                    viewModel = parentStudentViewModel,
-                    onNavigateToReportCard = { navController.navigate(Screen.TeacherReportCard.route) },
-                    onNavigateToCirculars = { navController.navigate(Screen.Circulars.route) }
                 )
             }
 

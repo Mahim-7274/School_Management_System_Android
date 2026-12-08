@@ -5,14 +5,12 @@ import com.google.gson.annotations.SerializedName
 enum class Role {
     @SerializedName("ADMIN") ADMIN,
     @SerializedName("TEACHER") TEACHER,
-    @SerializedName("PARENT") PARENT,
-    @SerializedName("STUDENT") STUDENT;
+    @SerializedName("PARENT") PARENT;
 
     fun toDisplayName(): String = when (this) {
         ADMIN -> "Admin"
         TEACHER -> "Teacher"
         PARENT -> "Parent"
-        STUDENT -> "Student"
     }
 }
 

@@ -55,17 +55,13 @@ class ParentStudentViewModel(
     private val _uiState = MutableStateFlow(ParentStudentUiState())
     val uiState: StateFlow<ParentStudentUiState> = _uiState.asStateFlow()
 
-    fun initializeUser(role: Role, userId: Int, userName: String, children: List<Student> = emptyList(), studentProfile: Student? = null) {
+    fun initializeUser(role: Role, userId: Int, userName: String, children: List<Student> = emptyList()) {
         val activeChildren = if (children.isNotEmpty()) children else {
             MockDataProvider.students.filter { st -> st.parents.any { it.name == userName || it.id == userId } }
                 .ifEmpty { listOf(MockDataProvider.students[0]) }
         }
 
-        val activeStudent = if (role == Role.STUDENT) {
-            studentProfile ?: MockDataProvider.students.find { it.userId == userId || it.name == userName } ?: MockDataProvider.students[0]
-        } else {
-            activeChildren.getOrNull(0)
-        }
+        val activeStudent = activeChildren.getOrNull(0)
 
         _uiState.value = _uiState.value.copy(
             role = role,
