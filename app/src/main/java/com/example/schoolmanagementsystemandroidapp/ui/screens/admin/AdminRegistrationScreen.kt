@@ -81,7 +81,7 @@ fun AdminRegistrationScreen(
 
             OutlinedTextField(
                 value = state.regParentName,
-                onValueChange = { viewModel.updateRegParentForm(it, state.regParentPhone, state.regParentEmail, state.regParentStudentIds, state.regParentRelation) },
+                onValueChange = { viewModel.updateRegParentForm(it, state.regParentPhone, state.regParentEmail, state.regParentPassword, state.regParentStudentIds, state.regParentRelation) },
                 label = { Text("Parent Full Name *") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -90,7 +90,7 @@ fun AdminRegistrationScreen(
 
             OutlinedTextField(
                 value = state.regParentPhone,
-                onValueChange = { viewModel.updateRegParentForm(state.regParentName, it, state.regParentEmail, state.regParentStudentIds, state.regParentRelation) },
+                onValueChange = { viewModel.updateRegParentForm(state.regParentName, it, state.regParentEmail, state.regParentPassword, state.regParentStudentIds, state.regParentRelation) },
                 label = { Text("Phone Number *") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -99,7 +99,7 @@ fun AdminRegistrationScreen(
 
             OutlinedTextField(
                 value = state.regParentEmail,
-                onValueChange = { viewModel.updateRegParentForm(state.regParentName, state.regParentPhone, it, state.regParentStudentIds, state.regParentRelation) },
+                onValueChange = { viewModel.updateRegParentForm(state.regParentName, state.regParentPhone, it, state.regParentPassword, state.regParentStudentIds, state.regParentRelation) },
                 label = { Text("Email Address *") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -107,8 +107,17 @@ fun AdminRegistrationScreen(
             )
 
             OutlinedTextField(
+                value = state.regParentPassword,
+                onValueChange = { viewModel.updateRegParentForm(state.regParentName, state.regParentPhone, state.regParentEmail, it, state.regParentStudentIds, state.regParentRelation) },
+                label = { Text("Starting Password *") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            )
+
+            OutlinedTextField(
                 value = state.regParentRelation,
-                onValueChange = { viewModel.updateRegParentForm(state.regParentName, state.regParentPhone, state.regParentEmail, state.regParentStudentIds, it) },
+                onValueChange = { viewModel.updateRegParentForm(state.regParentName, state.regParentPhone, state.regParentEmail, state.regParentPassword, state.regParentStudentIds, it) },
                 label = { Text("Relation (Father / Mother / Guardian)") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),

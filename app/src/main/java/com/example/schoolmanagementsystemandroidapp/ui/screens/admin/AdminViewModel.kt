@@ -40,6 +40,7 @@ data class AdminUiState(
     val regParentName: String = "",
     val regParentPhone: String = "",
     val regParentEmail: String = "",
+    val regParentPassword: String = "parent123",
     val regParentStudentIds: List<Int> = emptyList(),
     val regParentRelation: String = "Mother",
 
@@ -204,11 +205,12 @@ class AdminViewModel(
     }
 
     // Parent Registration
-    fun updateRegParentForm(name: String, phone: String, email: String, studentIds: List<Int>, relation: String) {
+    fun updateRegParentForm(name: String, phone: String, email: String, password: String, studentIds: List<Int>, relation: String) {
         _uiState.value = _uiState.value.copy(
             regParentName = name,
             regParentPhone = phone,
             regParentEmail = email,
+            regParentPassword = password,
             regParentStudentIds = studentIds,
             regParentRelation = relation,
             errorMessage = null,
@@ -230,11 +232,11 @@ class AdminViewModel(
         val s = _uiState.value
         viewModelScope.launch {
             _uiState.value = s.copy(isLoading = true)
-            when (val res = repository.registerParent(s.regParentName, s.regParentPhone, s.regParentEmail, s.regParentStudentIds, s.regParentRelation)) {
+            when (val res = repository.registerParent(s.regParentName, s.regParentPhone, s.regParentEmail, s.regParentPassword, s.regParentStudentIds, s.regParentRelation)) {
                 is Result.Success -> {
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        successMessage = "Parent ${res.data.name} registered successfully!",
+                        successMessage = "Parent ${res.data.name} registered successfully! Login password: ${s.regParentPassword}",
                         regParentName = "",
                         regParentPhone = "",
                         regParentEmail = ""

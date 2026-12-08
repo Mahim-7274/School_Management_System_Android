@@ -159,9 +159,9 @@ class AcademicsRepository {
         Result.Success(student)
     }
 
-    suspend fun registerParent(name: String, phone: String, email: String, linkedStudentIds: List<Int>, relation: String): Result<Parent> = withContext(Dispatchers.IO) {
-        if (name.isBlank() || phone.isBlank() || email.isBlank()) {
-            return@withContext Result.Error("Name, Phone, and Email are required.")
+    suspend fun registerParent(name: String, phone: String, email: String, password: String, linkedStudentIds: List<Int>, relation: String): Result<Parent> = withContext(Dispatchers.IO) {
+        if (name.isBlank() || phone.isBlank() || email.isBlank() || password.isBlank()) {
+            return@withContext Result.Error("Name, Phone, Email, and Password are required.")
         }
 
         if (MockDataProvider.accounts.any { it.email.equals(email, ignoreCase = true) }) {
@@ -187,7 +187,7 @@ class AcademicsRepository {
             MockDataProvider.MockAccount(
                 userId = newUserId,
                 email = email,
-                passwordHash = "parent123",
+                passwordHash = password,
                 role = Role.PARENT,
                 profileId = newParentId,
                 name = name,
