@@ -86,7 +86,9 @@ data class Teacher(
     val phone: String,
     val email: String,
     val assignedSectionId: Int? = null,
-    val assignedSectionName: String? = null
+    val assignedSectionName: String? = null,
+    val allocatedSubjectId: Int? = null,
+    val allocatedSubjectName: String? = null
 )
 
 data class AcademicYear(

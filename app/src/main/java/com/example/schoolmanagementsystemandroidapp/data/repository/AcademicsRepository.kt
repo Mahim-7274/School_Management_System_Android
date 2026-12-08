@@ -84,7 +84,7 @@ class AcademicsRepository {
         Result.Success(MockDataProvider.exams)
     }
 
-    suspend fun registerTeacher(name: String, phone: String, email: String, startingPassword: String, assignedSectionId: Int?): Result<Teacher> = withContext(Dispatchers.IO) {
+    suspend fun registerTeacher(name: String, phone: String, email: String, startingPassword: String, assignedSectionId: Int?, allocatedSubjectId: Int? = null): Result<Teacher> = withContext(Dispatchers.IO) {
         if (name.isBlank() || phone.isBlank() || email.isBlank() || startingPassword.isBlank()) {
             return@withContext Result.Error("All fields are required.")
         }
@@ -94,6 +94,7 @@ class AcademicsRepository {
         }
 
         val section = MockDataProvider.sections.find { it.id == assignedSectionId }
+        val subject = MockDataProvider.subjects.find { it.id == allocatedSubjectId }
         val newUserId = (MockDataProvider.accounts.maxOfOrNull { it.userId } ?: 0) + 1
         val newTeacherId = (MockDataProvider.teachers.maxOfOrNull { it.id } ?: 0) + 1
 
@@ -104,7 +105,9 @@ class AcademicsRepository {
             phone = phone,
             email = email,
             assignedSectionId = assignedSectionId,
-            assignedSectionName = section?.name
+            assignedSectionName = section?.name,
+            allocatedSubjectId = allocatedSubjectId,
+            allocatedSubjectName = subject?.name
         )
 
         MockDataProvider.teachers.add(teacher)

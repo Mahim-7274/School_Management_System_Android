@@ -17,22 +17,26 @@ object MockDataProvider {
     )
 
     val classes = mutableListOf(
-        SchoolClass(id = 1, yearId = 1, name = "Class 5"),
-        SchoolClass(id = 2, yearId = 1, name = "Class 6"),
-        SchoolClass(id = 3, yearId = 1, name = "Class 7")
+        SchoolClass(id = 1, yearId = 1, name = "Class 1"),
+        SchoolClass(id = 2, yearId = 1, name = "Class 2"),
+        SchoolClass(id = 3, yearId = 1, name = "Class 3"),
+        SchoolClass(id = 4, yearId = 1, name = "Class 4"),
+        SchoolClass(id = 5, yearId = 1, name = "Class 5")
     )
 
     val sections = mutableListOf(
-        Section(id = 1, classId = 1, className = "Class 5", teacherId = 1, teacherName = "Sarah Johnson", name = "5-A"),
-        Section(id = 2, classId = 1, className = "Class 5", teacherId = 2, teacherName = "Robert Smith", name = "5-B"),
-        Section(id = 3, classId = 2, className = "Class 6", teacherId = null, teacherName = null, name = "6-A")
+        Section(id = 1, classId = 1, className = "Class 1", teacherId = null, teacherName = null, name = "1-A"),
+        Section(id = 2, classId = 2, className = "Class 2", teacherId = null, teacherName = null, name = "2-A"),
+        Section(id = 3, classId = 3, className = "Class 3", teacherId = null, teacherName = null, name = "3-A"),
+        Section(id = 4, classId = 4, className = "Class 4", teacherId = null, teacherName = null, name = "4-A"),
+        Section(id = 5, classId = 5, className = "Class 5", teacherId = 1, teacherName = "Sarah Johnson", name = "5-A"),
+        Section(id = 6, classId = 5, className = "Class 5", teacherId = 2, teacherName = "Robert Smith", name = "5-B")
     )
 
     val subjects = mutableListOf(
         Subject(id = 1, name = "Mathematics", code = "MATH101"),
         Subject(id = 2, name = "Science", code = "SCI101"),
-        Subject(id = 3, name = "English Literature", code = "ENG101"),
-        Subject(id = 4, name = "Social Studies", code = "SST101")
+        Subject(id = 3, name = "English", code = "ENG101")
     )
 
     val exams = mutableListOf(
@@ -41,8 +45,28 @@ object MockDataProvider {
     )
 
     val teachers = mutableListOf(
-        Teacher(id = 1, userId = 2, name = "Sarah Johnson", phone = "+1-555-0101", email = "sarah.johnson@school.com", assignedSectionId = 1, assignedSectionName = "5-A"),
-        Teacher(id = 2, userId = 3, name = "Robert Smith", phone = "+1-555-0102", email = "robert.smith@school.com", assignedSectionId = 2, assignedSectionName = "5-B")
+        Teacher(
+            id = 1,
+            userId = 2,
+            name = "Sarah Johnson",
+            phone = "+1-555-0101",
+            email = "sarah.johnson@school.com",
+            assignedSectionId = 5,
+            assignedSectionName = "5-A",
+            allocatedSubjectId = 2,
+            allocatedSubjectName = "Science"
+        ),
+        Teacher(
+            id = 2,
+            userId = 3,
+            name = "Robert Smith",
+            phone = "+1-555-0102",
+            email = "robert.smith@school.com",
+            assignedSectionId = 6,
+            assignedSectionName = "5-B",
+            allocatedSubjectId = 1,
+            allocatedSubjectName = "Mathematics"
+        )
     )
 
     val parents = mutableListOf(
@@ -67,7 +91,7 @@ object MockDataProvider {
             name = "Aisha Sharma",
             dob = "2014-05-12",
             parents = parentInfos,
-            sectionId = 2,
+            sectionId = 6,
             sectionName = "5-B",
             rollNo = 101,
             attendancePercentage = 94.0f
@@ -79,7 +103,7 @@ object MockDataProvider {
             name = "Rahul Verma",
             dob = "2014-08-20",
             parents = emptyList(),
-            sectionId = 2,
+            sectionId = 6,
             sectionName = "5-B",
             rollNo = 102,
             attendancePercentage = 88.0f
@@ -91,7 +115,7 @@ object MockDataProvider {
             name = "Priya Patel",
             dob = "2014-11-03",
             parents = emptyList(),
-            sectionId = 1,
+            sectionId = 5,
             sectionName = "5-A",
             rollNo = 201,
             attendancePercentage = 98.0f
@@ -212,8 +236,8 @@ object MockDataProvider {
 
     val accounts = mutableListOf(
         MockAccount(1, "admin@school.com", "admin123", Role.ADMIN, 1, "System Admin"),
-        MockAccount(2, "sarah.johnson@school.com", "teacher123", Role.TEACHER, 1, "Sarah Johnson", phone = "+1-555-0101", sectionId = 1, sectionName = "5-A"),
-        MockAccount(3, "robert.smith@school.com", "teacher123", Role.TEACHER, 2, "Robert Smith", phone = "+1-555-0102", sectionId = 2, sectionName = "5-B"),
+        MockAccount(2, "sarah.johnson@school.com", "teacher123", Role.TEACHER, 1, "Sarah Johnson", phone = "+1-555-0101", sectionId = 5, sectionName = "5-A"),
+        MockAccount(3, "robert.smith@school.com", "teacher123", Role.TEACHER, 2, "Robert Smith", phone = "+1-555-0102", sectionId = 6, sectionName = "5-B"),
         MockAccount(4, "parent.sharma@example.com", "parent123", Role.PARENT, 1, "Rajesh Sharma", phone = "+1-555-0144")
     )
 }

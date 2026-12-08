@@ -18,6 +18,7 @@ data class AdminUiState(
     // Dropdowns
     val classes: List<SchoolClass> = emptyList(),
     val sections: List<Section> = emptyList(),
+    val subjects: List<Subject> = emptyList(),
     val teachers: List<Teacher> = emptyList(),
     val parents: List<Parent> = emptyList(),
     val unenrolledStudents: List<Student> = emptyList(),
@@ -30,6 +31,7 @@ data class AdminUiState(
     val regTeacherEmail: String = "",
     val regTeacherPassword: String = "teacher123",
     val regTeacherSectionId: Int? = null,
+    val regTeacherSubjectId: Int? = null,
 
     val regStudentName: String = "",
     val regStudentDob: String = "",
@@ -86,12 +88,14 @@ class AdminViewModel(
         viewModelScope.launch {
             val classesRes = repository.getClasses()
             val sectionsRes = repository.getSections()
+            val subjectsRes = repository.getSubjects()
             val teachersRes = repository.getTeachers()
             val parentsRes = repository.getParents()
             val directoryRes = repository.getStudents(searchQuery = _uiState.value.searchQuery, sectionId = _uiState.value.selectedSectionIdFilter)
 
             val classes = if (classesRes is Result.Success) classesRes.data else emptyList()
             val sections = if (sectionsRes is Result.Success) sectionsRes.data else emptyList()
+            val subjects = if (subjectsRes is Result.Success) subjectsRes.data else emptyList()
             val teachers = if (teachersRes is Result.Success) teachersRes.data else emptyList()
             val parents = if (parentsRes is Result.Success) parentsRes.data else emptyList()
             val directory = if (directoryRes is Result.Success) directoryRes.data else emptyList()
@@ -99,6 +103,7 @@ class AdminViewModel(
             _uiState.value = _uiState.value.copy(
                 classes = classes,
                 sections = sections,
+                subjects = subjects,
                 teachers = teachers,
                 parents = parents,
                 directoryStudents = directory
@@ -131,13 +136,14 @@ class AdminViewModel(
     }
 
     // Teacher Registration
-    fun updateRegTeacherForm(name: String, phone: String, email: String, password: String, sectionId: Int?) {
+    fun updateRegTeacherForm(name: String, phone: String, email: String, password: String, sectionId: Int?, subjectId: Int?) {
         _uiState.value = _uiState.value.copy(
             regTeacherName = name,
             regTeacherPhone = phone,
             regTeacherEmail = email,
             regTeacherPassword = password,
             regTeacherSectionId = sectionId,
+            regTeacherSubjectId = subjectId,
             errorMessage = null,
             successMessage = null
         )
@@ -147,7 +153,7 @@ class AdminViewModel(
         val s = _uiState.value
         viewModelScope.launch {
             _uiState.value = s.copy(isLoading = true)
-            when (val res = repository.registerTeacher(s.regTeacherName, s.regTeacherPhone, s.regTeacherEmail, s.regTeacherPassword, s.regTeacherSectionId)) {
+            when (val res = repository.registerTeacher(s.regTeacherName, s.regTeacherPhone, s.regTeacherEmail, s.regTeacherPassword, s.regTeacherSectionId, s.regTeacherSubjectId)) {
                 is Result.Success -> {
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,

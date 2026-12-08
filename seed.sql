@@ -190,24 +190,28 @@ INSERT INTO TEACHERS (user_id, name, phone) VALUES
 (2, 'Sarah Johnson', '+1-555-0101'),
 (3, 'Robert Smith', '+1-555-0102');
 
--- Classes
+-- Classes (Class 1 to 5)
 INSERT INTO CLASSES (year_id, name) VALUES
-(1, 'Class 5'),
-(1, 'Class 6'),
-(1, 'Class 7');
+(1, 'Class 1'),
+(1, 'Class 2'),
+(1, 'Class 3'),
+(1, 'Class 4'),
+(1, 'Class 5');
 
--- Sections (Class 5-A, Class 5-B, Class 6-A)
+-- Sections (1-A, 2-A, 3-A, 4-A, 5-A, 5-B)
 INSERT INTO SECTIONS (class_id, teacher_id, name) VALUES
-(1, 1, '5-A'),
-(1, 2, '5-B'),
-(2, NULL, '6-A');
+(1, NULL, '1-A'),
+(2, NULL, '2-A'),
+(3, NULL, '3-A'),
+(4, NULL, '4-A'),
+(5, 1, '5-A'),
+(5, 2, '5-B');
 
--- Subjects
+-- Subjects (Mathematics, Science, English)
 INSERT INTO SUBJECTS (name, code) VALUES
 ('Mathematics', 'MATH101'),
 ('Science', 'SCI101'),
-('English Literature', 'ENG101'),
-('Social Studies', 'SST101');
+('English', 'ENG101');
 
 -- Exams
 INSERT INTO EXAMS (name, held_on) VALUES

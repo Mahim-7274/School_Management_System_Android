@@ -255,14 +255,17 @@ private fun ParentRegistrationForm(state: AdminUiState, viewModel: AdminViewMode
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TeacherRegistrationForm(state: AdminUiState, viewModel: AdminViewModel) {
-    var expanded by remember { mutableStateOf(false) }
+    var sectionExpanded by remember { mutableStateOf(false) }
+    var subjectExpanded by remember { mutableStateOf(false) }
+
     val selectedSection = state.sections.find { it.id == state.regTeacherSectionId }
+    val selectedSubject = state.subjects.find { it.id == state.regTeacherSubjectId }
 
     Text("Teacher Information", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
 
     OutlinedTextField(
         value = state.regTeacherName,
-        onValueChange = { viewModel.updateRegTeacherForm(it, state.regTeacherPhone, state.regTeacherEmail, state.regTeacherPassword, state.regTeacherSectionId) },
+        onValueChange = { viewModel.updateRegTeacherForm(it, state.regTeacherPhone, state.regTeacherEmail, state.regTeacherPassword, state.regTeacherSectionId, state.regTeacherSubjectId) },
         label = { Text("Teacher Full Name *") },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
@@ -271,7 +274,7 @@ private fun TeacherRegistrationForm(state: AdminUiState, viewModel: AdminViewMod
 
     OutlinedTextField(
         value = state.regTeacherPhone,
-        onValueChange = { viewModel.updateRegTeacherForm(state.regTeacherName, it, state.regTeacherEmail, state.regTeacherPassword, state.regTeacherSectionId) },
+        onValueChange = { viewModel.updateRegTeacherForm(state.regTeacherName, it, state.regTeacherEmail, state.regTeacherPassword, state.regTeacherSectionId, state.regTeacherSubjectId) },
         label = { Text("Phone Number *") },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
@@ -280,7 +283,7 @@ private fun TeacherRegistrationForm(state: AdminUiState, viewModel: AdminViewMod
 
     OutlinedTextField(
         value = state.regTeacherEmail,
-        onValueChange = { viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, it, state.regTeacherPassword, state.regTeacherSectionId) },
+        onValueChange = { viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, it, state.regTeacherPassword, state.regTeacherSectionId, state.regTeacherSubjectId) },
         label = { Text("Email Address *") },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
@@ -289,44 +292,76 @@ private fun TeacherRegistrationForm(state: AdminUiState, viewModel: AdminViewMod
 
     OutlinedTextField(
         value = state.regTeacherPassword,
-        onValueChange = { viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, state.regTeacherEmail, it, state.regTeacherSectionId) },
+        onValueChange = { viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, state.regTeacherEmail, it, state.regTeacherSectionId, state.regTeacherSubjectId) },
         label = { Text("Starting Password *") },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp)
     )
 
+    // Allocated Subject Dropdown (Mathematics, Science, English)
     ExposedDropdownMenuBox(
-        expanded = expanded,
-        onExpandedChange = { expanded = !expanded }
+        expanded = subjectExpanded,
+        onExpandedChange = { subjectExpanded = !subjectExpanded }
     ) {
         OutlinedTextField(
-            value = selectedSection?.fullDisplayName ?: "Class Teacher Of (Optional Dropdown)",
+            value = selectedSubject?.name ?: "Allocated Subject * (Math, Science, English)",
             onValueChange = {},
             readOnly = true,
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = subjectExpanded) },
             modifier = Modifier
                 .menuAnchor()
                 .fillMaxWidth(),
             shape = RoundedCornerShape(12.dp)
         )
         ExposedDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
+            expanded = subjectExpanded,
+            onDismissRequest = { subjectExpanded = false }
+        ) {
+            state.subjects.forEach { sub ->
+                DropdownMenuItem(
+                    text = { Text(sub.name) },
+                    onClick = {
+                        viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, state.regTeacherEmail, state.regTeacherPassword, state.regTeacherSectionId, sub.id)
+                        subjectExpanded = false
+                    }
+                )
+            }
+        }
+    }
+
+    // Class Teacher Of Section Dropdown
+    ExposedDropdownMenuBox(
+        expanded = sectionExpanded,
+        onExpandedChange = { sectionExpanded = !sectionExpanded }
+    ) {
+        OutlinedTextField(
+            value = selectedSection?.fullDisplayName ?: "Class Teacher Of (Optional Dropdown)",
+            onValueChange = {},
+            readOnly = true,
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sectionExpanded) },
+            modifier = Modifier
+                .menuAnchor()
+                .fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp)
+        )
+        ExposedDropdownMenu(
+            expanded = sectionExpanded,
+            onDismissRequest = { sectionExpanded = false }
         ) {
             DropdownMenuItem(
                 text = { Text("None") },
                 onClick = {
-                    viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, state.regTeacherEmail, state.regTeacherPassword, null)
-                    expanded = false
+                    viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, state.regTeacherEmail, state.regTeacherPassword, null, state.regTeacherSubjectId)
+                    sectionExpanded = false
                 }
             )
             state.sections.forEach { sec ->
                 DropdownMenuItem(
                     text = { Text(sec.fullDisplayName) },
                     onClick = {
-                        viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, state.regTeacherEmail, state.regTeacherPassword, sec.id)
-                        expanded = false
+                        viewModel.updateRegTeacherForm(state.regTeacherName, state.regTeacherPhone, state.regTeacherEmail, state.regTeacherPassword, sec.id, state.regTeacherSubjectId)
+                        sectionExpanded = false
                     }
                 )
             }
