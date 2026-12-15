@@ -115,7 +115,7 @@ data class Section(
     val name: String
 ) {
     val fullDisplayName: String
-        get() = if (className.isNotBlank()) "$className-$name" else name
+        get() = name
 }
 
 data class Enrollment(

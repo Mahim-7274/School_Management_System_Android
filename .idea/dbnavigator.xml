@@ -62,6 +62,7 @@
     <states>
       <state category="SECRET_STORAGE_MIGRATION">
         <cleaned value="true" />
+        <migrated value="true" />
       </state>
     </states>
     <connections>

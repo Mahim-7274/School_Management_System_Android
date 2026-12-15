@@ -25,12 +25,11 @@ object MockDataProvider {
     )
 
     val sections = mutableListOf(
-        Section(id = 1, classId = 1, className = "Class 1", teacherId = null, teacherName = null, name = "1-A"),
-        Section(id = 2, classId = 2, className = "Class 2", teacherId = null, teacherName = null, name = "2-A"),
-        Section(id = 3, classId = 3, className = "Class 3", teacherId = null, teacherName = null, name = "3-A"),
-        Section(id = 4, classId = 4, className = "Class 4", teacherId = null, teacherName = null, name = "4-A"),
-        Section(id = 5, classId = 5, className = "Class 5", teacherId = 1, teacherName = "Sarah Johnson", name = "5-A"),
-        Section(id = 6, classId = 5, className = "Class 5", teacherId = 2, teacherName = "Robert Smith", name = "5-B")
+        Section(id = 1, classId = 1, className = "Class 1", teacherId = null, teacherName = null, name = "Class 1"),
+        Section(id = 2, classId = 2, className = "Class 2", teacherId = null, teacherName = null, name = "Class 2"),
+        Section(id = 3, classId = 3, className = "Class 3", teacherId = null, teacherName = null, name = "Class 3"),
+        Section(id = 4, classId = 4, className = "Class 4", teacherId = 2, teacherName = "Robert Smith", name = "Class 4"),
+        Section(id = 5, classId = 5, className = "Class 5", teacherId = 1, teacherName = "Sarah Johnson", name = "Class 5")
     )
 
     val subjects = mutableListOf(
@@ -52,7 +51,7 @@ object MockDataProvider {
             phone = "+1-555-0101",
             email = "sarah.johnson@school.com",
             assignedSectionId = 5,
-            assignedSectionName = "5-A",
+            assignedSectionName = "Class 5",
             allocatedSubjectId = 2,
             allocatedSubjectName = "Science"
         ),
@@ -62,8 +61,8 @@ object MockDataProvider {
             name = "Robert Smith",
             phone = "+1-555-0102",
             email = "robert.smith@school.com",
-            assignedSectionId = 6,
-            assignedSectionName = "5-B",
+            assignedSectionId = 4,
+            assignedSectionName = "Class 4",
             allocatedSubjectId = 1,
             allocatedSubjectName = "Mathematics"
         )
@@ -91,8 +90,8 @@ object MockDataProvider {
             name = "Aisha Sharma",
             dob = "2014-05-12",
             parents = parentInfos,
-            sectionId = 6,
-            sectionName = "5-B",
+            sectionId = 5,
+            sectionName = "Class 5",
             rollNo = 101,
             attendancePercentage = 94.0f
         ),
@@ -103,8 +102,8 @@ object MockDataProvider {
             name = "Rahul Verma",
             dob = "2014-08-20",
             parents = emptyList(),
-            sectionId = 6,
-            sectionName = "5-B",
+            sectionId = 5,
+            sectionName = "Class 5",
             rollNo = 102,
             attendancePercentage = 88.0f
         ),
@@ -115,8 +114,8 @@ object MockDataProvider {
             name = "Priya Patel",
             dob = "2014-11-03",
             parents = emptyList(),
-            sectionId = 5,
-            sectionName = "5-A",
+            sectionId = 4,
+            sectionName = "Class 4",
             rollNo = 201,
             attendancePercentage = 98.0f
         ),
@@ -158,8 +157,8 @@ object MockDataProvider {
     val diaryEntries = mutableListOf(
         DiaryEntry(
             id = 1,
-            sectionId = 2,
-            sectionName = "5-B",
+            sectionId = 5,
+            sectionName = "Class 5",
             subjectId = 1,
             subjectName = "Mathematics",
             teacherId = 2,
@@ -169,12 +168,12 @@ object MockDataProvider {
         ),
         DiaryEntry(
             id = 2,
-            sectionId = 2,
-            sectionName = "5-B",
+            sectionId = 5,
+            sectionName = "Class 5",
             subjectId = 2,
             subjectName = "Science",
-            teacherId = 2,
-            teacherName = "Robert Smith",
+            teacherId = 1,
+            teacherName = "Sarah Johnson",
             body = "Read Chapter 3: Photosynthesis and prepare short notes for class discussion.",
             forDate = "2025-11-04"
         )
@@ -183,10 +182,9 @@ object MockDataProvider {
     val markRecords = mutableListOf(
         MarkRecord(id = 1, enrollmentId = 101, studentId = 1, studentName = "Aisha Sharma", examId = 1, examName = "Midterm Exam", subjectId = 1, subjectName = "Mathematics", score = 95.0f),
         MarkRecord(id = 2, enrollmentId = 101, studentId = 1, studentName = "Aisha Sharma", examId = 1, examName = "Midterm Exam", subjectId = 2, subjectName = "Science", score = 88.0f),
-        MarkRecord(id = 3, enrollmentId = 101, studentId = 1, studentName = "Aisha Sharma", examId = 1, examName = "Midterm Exam", subjectId = 3, subjectName = "English Literature", score = 91.0f),
-        MarkRecord(id = 4, enrollmentId = 101, studentId = 1, studentName = "Aisha Sharma", examId = 1, examName = "Midterm Exam", subjectId = 4, subjectName = "Social Studies", score = 85.0f),
-        MarkRecord(id = 5, enrollmentId = 102, studentId = 2, studentName = "Rahul Verma", examId = 1, examName = "Midterm Exam", subjectId = 1, subjectName = "Mathematics", score = 78.0f),
-        MarkRecord(id = 6, enrollmentId = 102, studentId = 2, studentName = "Rahul Verma", examId = 1, examName = "Midterm Exam", subjectId = 2, subjectName = "Science", score = 82.0f)
+        MarkRecord(id = 3, enrollmentId = 101, studentId = 1, studentName = "Aisha Sharma", examId = 1, examName = "Midterm Exam", subjectId = 3, subjectName = "English", score = 91.0f),
+        MarkRecord(id = 4, enrollmentId = 102, studentId = 2, studentName = "Rahul Verma", examId = 1, examName = "Midterm Exam", subjectId = 1, subjectName = "Mathematics", score = 78.0f),
+        MarkRecord(id = 5, enrollmentId = 102, studentId = 2, studentName = "Rahul Verma", examId = 1, examName = "Midterm Exam", subjectId = 2, subjectName = "Science", score = 82.0f)
     )
 
     val notifications = mutableListOf(
@@ -202,15 +200,6 @@ object MockDataProvider {
         NotificationItem(
             id = 2,
             userId = 4,
-            type = "CIRCULAR",
-            title = "Annual Sports Day Announcement",
-            body = "Annual sports day will be held on December 15. All parents are cordially invited.",
-            isRead = false,
-            createdAt = "2025-11-01 10:00 AM"
-        ),
-        NotificationItem(
-            id = 3,
-            userId = 5, // Student (Aisha Sharma)
             type = "CIRCULAR",
             title = "Annual Sports Day Announcement",
             body = "Annual sports day will be held on December 15. All parents are cordially invited.",
@@ -236,8 +225,8 @@ object MockDataProvider {
 
     val accounts = mutableListOf(
         MockAccount(1, "admin@school.com", "admin123", Role.ADMIN, 1, "System Admin"),
-        MockAccount(2, "sarah.johnson@school.com", "teacher123", Role.TEACHER, 1, "Sarah Johnson", phone = "+1-555-0101", sectionId = 5, sectionName = "5-A"),
-        MockAccount(3, "robert.smith@school.com", "teacher123", Role.TEACHER, 2, "Robert Smith", phone = "+1-555-0102", sectionId = 6, sectionName = "5-B"),
+        MockAccount(2, "sarah.johnson@school.com", "teacher123", Role.TEACHER, 1, "Sarah Johnson", phone = "+1-555-0101", sectionId = 5, sectionName = "Class 5"),
+        MockAccount(3, "robert.smith@school.com", "teacher123", Role.TEACHER, 2, "Robert Smith", phone = "+1-555-0102", sectionId = 4, sectionName = "Class 4"),
         MockAccount(4, "parent.sharma@example.com", "parent123", Role.PARENT, 1, "Rajesh Sharma", phone = "+1-555-0144")
     )
 }
